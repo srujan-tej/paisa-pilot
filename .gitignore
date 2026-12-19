@@ -1,0 +1,13 @@
+node_modules
+dist
+dev-dist
+*.local
+.env
+.env.*
+!.env.production
+!.env.example
+.DS_Store
+*.log
+supabase/.temp
+supabase/.branches
+dist-demo

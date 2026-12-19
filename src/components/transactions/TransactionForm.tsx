@@ -8,7 +8,7 @@ import type { Account, Category, PaymentMethod, Transaction, TransactionDraft } 
 import { PAYMENT_METHOD_LABELS } from '@/types/domain';
 import { paiseToInput, parseRupeesToPaise } from '@/lib/finance/money';
 import { isValidISODate } from '@/lib/finance/dates';
-import { useAccounts, useCategories, useProfile, useSaveTransaction } from '@/hooks/queries';
+import { useAccounts, useCategories, useProfile, useSaveTransaction, useSeedCategories } from '@/hooks/queries';
 import { usePeriod } from '@/contexts/PeriodContext';
 import { uuid } from '@/services/queryUtils';
 import { Button, Field, Input, Segmented, Select, Textarea } from '@/components/ui/primitives';
@@ -164,6 +164,7 @@ export function TransactionForm({ initial, mode, defaults, onDone }: Transaction
   }
 
   const { ref: amountRegRef, ...amountReg } = register('amount');
+  const noCategories = !cats.isLoading && categories.filter((c) => !c.is_archived && c.category_type === catType).length === 0;
   const sym = currencySymbol(profile.data?.currency);
 
   return (
@@ -218,7 +219,8 @@ export function TransactionForm({ initial, mode, defaults, onDone }: Transaction
         {type === 'transfer' && <p className="mt-1 text-[12px] text-fg-subtle">Transfers move money between your accounts (e.g. paying a credit-card bill). They are never counted as income or expenses.</p>}
       </div>
 
-      {type !== 'transfer' && (
+      {type !== 'transfer' && noCategories && <NoCategoriesHint onDone={onDone} />}
+      {type !== 'transfer' && !noCategories && (
         <Field label="Category" error={formState.errors.category_id?.message}>
           {recentCats.length > 0 && (
             <div className="mb-2 flex flex-wrap gap-1.5">
@@ -346,5 +348,21 @@ export function TransactionForm({ initial, mode, defaults, onDone }: Transaction
         </Button>
       </div>
     </form>
+  );
+}
+
+function NoCategoriesHint({ onDone }: { onDone: () => void }) {
+  const seed = useSeedCategories();
+  return (
+    <div className="rounded-xl bg-warning-soft p-3 text-[13px] text-warning">
+      <p className="font-medium">You don't have any categories yet.</p>
+      <p className="mt-0.5 text-fg-muted">Add the starter set (Food, Transport, Shopping…) — you can rename or remove any of them later.</p>
+      <Button size="sm" className="mt-2" loading={seed.isPending} onClick={() => seed.mutate(null, { onSuccess: (n) => toast.success(`Added ${n} categories`) })}>
+        Add starter categories
+      </Button>
+      <button type="button" className="mt-2 ml-3 text-[12.5px] font-medium text-fg-muted underline-offset-2 hover:underline" onClick={onDone}>
+        Cancel
+      </button>
+    </div>
   );
 }

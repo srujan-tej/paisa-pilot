@@ -31,6 +31,14 @@ export default function OnboardingPage() {
   const [groups, setGroups] = useState<Set<string>>(new Set(STARTER_CATEGORIES.map((g) => g.name)));
   const [budgets, setBudgets] = useState<Record<string, string>>({});
 
+  /** An account typed in the form but not yet "added" still counts — never drop it silently. */
+  const pendingAccount = () => (acc.name.trim() && parseRupeesToPaise(acc.opening || '0') !== null ? [{ ...acc, name: acc.name.trim() }] : []);
+  const commitPendingAccount = () => {
+    const p = pendingAccount();
+    if (p.length && !accounts.some((a) => a.name.toLowerCase() === p[0].name.toLowerCase())) setAccounts((list) => [...list, ...p]);
+    setAcc({ name: '', type: 'bank', opening: '' });
+  };
+
   const finish = async () => {
     setBusy(true);
     try {
@@ -125,6 +133,7 @@ export default function OnboardingPage() {
                 <Input inputMode="decimal" value={acc.opening} onChange={(e) => setAcc({ ...acc, opening: e.target.value })} placeholder="0" />
               </Field>
             </div>
+            <p className="text-[12px] text-fg-subtle">Tip: whatever is typed above is saved when you press Continue, even if you don't press "Add another".</p>
             <Button
               onClick={() => {
                 if (!acc.name.trim()) return;
@@ -133,7 +142,7 @@ export default function OnboardingPage() {
                 setAcc({ name: '', type: 'bank', opening: '' });
               }}
             >
-              Add account
+              Add another
             </Button>
           </div>
         )}
@@ -142,6 +151,12 @@ export default function OnboardingPage() {
             <div>
               <h2 className="text-[18px] font-semibold">Pick starter categories</h2>
               <p className="mt-1 text-[13.5px] text-fg-muted">Each group comes with useful subcategories (e.g. Food → Coffee, Chicken, Groceries). Rename, add or archive them later.</p>
+            </div>
+            <div className="flex items-center justify-between text-[12.5px] text-fg-muted">
+              <span>{groups.size} of {STARTER_CATEGORIES.length} groups selected — tap a group to include or leave it out.</span>
+              <button className="font-medium text-fg hover:underline" onClick={() => setGroups(groups.size === STARTER_CATEGORIES.length ? new Set() : new Set(STARTER_CATEGORIES.map((g) => g.name)))}>
+                {groups.size === STARTER_CATEGORIES.length ? 'Clear all' : 'Select all'}
+              </button>
             </div>
             <div className="grid gap-2 sm:grid-cols-2">
               {STARTER_CATEGORIES.map((g) => {
@@ -162,7 +177,7 @@ export default function OnboardingPage() {
                       <span className="block text-[13.5px] font-medium">{g.name}</span>
                       <span className="block truncate text-[11.5px] text-fg-subtle">{g.children.slice(0, 4).join(', ')}…</span>
                     </span>
-                    {on && <Check className="size-4 shrink-0" />}
+                    <span className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-md border', on ? 'border-fg bg-fg text-bg' : 'border-border-strong')}>{on && <Check className="size-3.5" />}</span>
                   </button>
                 );
               })}
@@ -189,9 +204,18 @@ export default function OnboardingPage() {
         <div className="mt-6 flex items-center justify-between">
           {step > 0 ? <Button variant="ghost" onClick={() => setStep(step - 1)}>Back</Button> : <span />}
           <div className="flex gap-2">
-            {step < 3 && <Button variant="ghost" onClick={() => setStep(step + 1)}>Skip</Button>}
+            {step < 3 && step !== 2 && <Button variant="ghost" onClick={() => { if (step === 1) setAcc({ name: '', type: 'bank', opening: '' }); setStep(step + 1); }}>Skip</Button>}
             {step < 3 ? (
-              <Button variant="primary" onClick={() => setStep(step + 1)}>Continue</Button>
+              <Button
+                variant="primary"
+                onClick={() => {
+                  if (step === 1) commitPendingAccount();
+                  if (step === 2 && groups.size === 0 && !window.confirm('Continue without any categories? You can add them later from the Categories page.')) return;
+                  setStep(step + 1);
+                }}
+              >
+                Continue
+              </Button>
             ) : (
               <Button variant="primary" onClick={finish} loading={busy}>Finish</Button>
             )}

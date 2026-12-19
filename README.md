@@ -18,6 +18,14 @@ Paisa Pilot is a personal finance app (React + TypeScript + Supabase, installabl
 
 ---
 
+## Live setup (this deployment)
+
+| Piece | Where |
+|---|---|
+| App | https://paisa-pilot-xi.vercel.app (Vercel project `paisa-pilot`, team Sailor; every push to `main` redeploys) |
+| Code | https://github.com/srujan-tej/paisa-pilot |
+| Database | Supabase project `paisa-pilot` (`temtblzpwgiessfmwvwl`, Mumbai), all three migrations applied, `delete-account` Edge Function deployed |
+
 ## 1. Quick start (local)
 
 Requirements: **Node.js 20+** (22 recommended) and npm.
@@ -44,7 +52,7 @@ Without Supabase variables the app opens a setup screen with **Try the demo**. A
 
 1. **Create a project** at [supabase.com](https://supabase.com) (any region close to you, e.g. Mumbai `ap-south-1`).
 2. **Run the migrations.** Either:
-   - **SQL Editor:** open *SQL Editor → New query*, paste the contents of `supabase/migrations/20261219000001_schema.sql`, run it; then do the same for `20261219000002_security_and_functions.sql` (in that order).
+   - **SQL Editor:** open *SQL Editor → New query*, paste the contents of `supabase/migrations/20261219000001_schema.sql`, run it; then do the same for `20261219000002_security_and_functions.sql` and `20261219000003_ensure_profile_invoker.sql` (in that order).
    - **CLI:** `npx supabase link --project-ref <ref>` then `npx supabase db push`.
 3. **Environment variables.** From *Project Settings → API Keys* copy the **Project URL** and the **publishable key** (`sb_publishable_…`; the legacy `anon` key also works):
    ```

@@ -69,7 +69,7 @@ function SignedIn() {
   if (profile.error)
     return (
       <div className="mx-auto max-w-md px-4 py-20 text-center">
-        <p className="font-semibold">Couldn't reach your Paisa Pilot database</p>
+        <p className="font-semibold">Couldn't reach your Sailors Mtracker database</p>
         <p className="mt-2 text-[13.5px] text-fg-muted">{(profile.error as Error).message}</p>
         <p className="mt-2 text-[12.5px] text-fg-subtle">If this is a new Supabase project, make sure the SQL migrations have been run (see README).</p>
         <Button className="mt-4" onClick={() => profile.refetch()}>Try again</Button>

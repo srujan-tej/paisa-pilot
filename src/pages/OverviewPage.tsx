@@ -66,7 +66,7 @@ export default function OverviewPage() {
       <Card className="mt-6">
         <EmptyState
           icon={<Wallet />}
-          title="Welcome to Paisa Pilot"
+          title="Welcome to Sailors Mtracker"
           description="Add your first account (cash, bank, UPI or card) to start tracking where every rupee goes."
           action={
             <Button variant="primary" onClick={() => nav('/accounts?new=1')}>

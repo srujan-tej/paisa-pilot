@@ -300,7 +300,7 @@ function AdjustDialog({ account, balance, onClose }: { account: Account; balance
       }
     >
       <div className="space-y-3">
-        <p className="text-[13px] text-fg-muted">Paisa Pilot shows <Money paise={current} className="font-medium text-fg" /> {liab ? 'owed' : ''}.</p>
+        <p className="text-[13px] text-fg-muted">Sailors Mtracker shows <Money paise={current} className="font-medium text-fg" /> {liab ? 'owed' : ''}.</p>
         <Field label={liab ? 'Actual amount owed (₹)' : 'Actual balance (₹)'}>
           <Input inputMode="decimal" value={actual} onChange={(e) => setActual(e.target.value)} autoFocus />
         </Field>

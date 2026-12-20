@@ -25,7 +25,7 @@ self.addEventListener('push', (event) => {
     data = { body: event.data?.text() };
   }
   event.waitUntil(
-    self.registration.showNotification(data.title ?? 'Paisa Pilot', {
+    self.registration.showNotification(data.title ?? 'Sailors Mtracker', {
       body: data.body ?? '',
       tag: data.tag,
       icon: `${import.meta.env.BASE_URL}icons/icon-192.png`,

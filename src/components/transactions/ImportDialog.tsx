@@ -157,7 +157,7 @@ export function ImportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           <div className="rounded-xl bg-surface-2/60 p-3 text-[12.5px] text-fg-muted">
             <p className="font-medium text-fg">Expected format</p>
             <p className="mt-1">A header row, then one transaction per row. Dates like 19/12/2026, 2026-12-19 or 19 Dec 2026. Negative amounts are treated as expenses (you can flip this).</p>
-            <Button size="sm" variant="link" className="mt-1" onClick={() => downloadText('paisa-pilot-import-template.csv', SAMPLE)}>
+            <Button size="sm" variant="link" className="mt-1" onClick={() => downloadText('sailors-mtracker-import-template.csv', SAMPLE)}>
               Download a template
             </Button>
           </div>

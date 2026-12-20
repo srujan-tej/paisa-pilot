@@ -128,7 +128,7 @@ export default function TransactionsPage() {
         all.push(...r.rows.filter((t) => !all.some((x) => x.id === t.id)));
         if (r.rows.length < 1000 || all.length >= r.total) break;
       }
-      downloadText(`paisa-pilot-transactions-${new Date().toISOString().slice(0, 10)}.csv`, transactionsCsv(all, categories, accounts));
+      downloadText(`sailors-mtracker-transactions-${new Date().toISOString().slice(0, 10)}.csv`, transactionsCsv(all, categories, accounts));
       toast.success(`Exported ${all.length} transactions`);
     } catch (e) {
       toast.error((e as Error).message);

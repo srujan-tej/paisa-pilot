@@ -1,8 +1,8 @@
-# Paisa Pilot
+# Sailors Mtracker
 
 **Every rupee should have a purpose, and you should always know where it went.**
 
-Paisa Pilot is a personal finance app (React + TypeScript + Supabase, installable PWA) that shows — at any point in the month — how much you have, earn and spend, where it went, how each budget is doing, what you can safely spend per day, and how your habits are changing.
+Sailors Mtracker (formerly Paisa Pilot) is a personal finance app (React + TypeScript + Supabase, installable PWA) that shows — at any point in the month — how much you have, earn and spend, where it went, how each budget is doing, what you can safely spend per day, and how your habits are changing.
 
 - **Overview** – spent vs budget, remaining budget, daily allowance, income, net savings & savings rate, total balance / net worth, cash flow, spending pace/daily/weekly/6-month/income-vs-expense charts, top categories (click → transactions), budget summary, data-driven insights, recent transactions, recurring payments due.
 - **Transactions** – expense, income, transfer, refund (and transparent balance adjustments); fast entry with recent-category/account chips; edit, duplicate, delete (with confirmation), details; search (description, merchant, notes, tags, category, account, amount) with filters, sorting, pagination; CSV import with column mapping, validation, duplicate detection and preview; CSV export. Shortcuts: <kbd>N</kbd> new transaction, <kbd>/</kbd> search.

@@ -1,6 +1,6 @@
 {
-  "name": "Paisa Pilot",
-  "short_name": "Paisa Pilot",
+  "name": "Sailors Mtracker",
+  "short_name": "Mtracker",
   "description": "Know where every rupee goes — budgets, spending insights and reports.",
   "start_url": "./",
   "scope": "./",

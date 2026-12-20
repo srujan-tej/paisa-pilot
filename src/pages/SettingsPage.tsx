@@ -133,7 +133,7 @@ function NotificationSection() {
       const r = await requestNotificationPermission();
       setPerm(r);
       if (r !== 'granted') return toast.error('Notifications are blocked in your browser settings.');
-      showBrowserNotification('Paisa Pilot notifications are on', 'You will see budget alerts here while the app is open.', 'pp-test');
+      showBrowserNotification('Sailors Mtracker notifications are on', 'You will see budget alerts here while the app is open.', 'pp-test');
     }
     update.mutate({ browser_notifications_enabled: on });
   };
@@ -178,7 +178,7 @@ function NotificationSection() {
         </Row>
         <Row
           title="Browser notifications"
-          desc={perm === 'unsupported' ? 'Not supported in this browser.' : perm === 'denied' ? 'Blocked — allow notifications for this site in your browser settings.' : 'Pop-up alerts while Paisa Pilot is open. Permission is requested only when you switch this on.'}
+          desc={perm === 'unsupported' ? 'Not supported in this browser.' : perm === 'denied' ? 'Blocked — allow notifications for this site in your browser settings.' : 'Pop-up alerts while Sailors Mtracker is open. Permission is requested only when you switch this on.'}
         >
           <Switch checked={p.browser_notifications_enabled && perm === 'granted'} disabled={perm === 'unsupported'} onCheckedChange={toggleBrowser} label="Browser notifications" />
         </Row>
@@ -241,9 +241,9 @@ function DataSection() {
         recurring: recurringCsv(b.recurring, b.categories, b.accounts),
       };
       if (which === 'all') {
-        for (const [k, v] of Object.entries(files)) downloadText(`paisa-pilot-${k}-${stamp}.csv`, v);
-        downloadText(`paisa-pilot-backup-${stamp}.json`, JSON.stringify({ exported_at: new Date().toISOString(), format: 'paisa-pilot/1', ...b }, null, 2), 'application/json');
-      } else downloadText(`paisa-pilot-${which}-${stamp}.csv`, files[which]);
+        for (const [k, v] of Object.entries(files)) downloadText(`sailors-mtracker-${k}-${stamp}.csv`, v);
+        downloadText(`sailors-mtracker-backup-${stamp}.json`, JSON.stringify({ exported_at: new Date().toISOString(), format: 'paisa-pilot/1', ...b }, null, 2), 'application/json');
+      } else downloadText(`sailors-mtracker-${which}-${stamp}.csv`, files[which]);
       toast.success('Export ready');
     } catch (e) {
       toast.error((e as Error).message);
@@ -347,7 +347,7 @@ function PrivacySection() {
           </>
         )}
         <p className="flex gap-2"><Lock className="mt-0.5 size-4 shrink-0" />Insights are computed with transparent rules on your device. No financial data is sent to AI services or third parties.</p>
-        <p className="flex gap-2"><Lock className="mt-0.5 size-4 shrink-0" />Paisa Pilot never connects to banks or UPI. Imports only happen from files you choose.</p>
+        <p className="flex gap-2"><Lock className="mt-0.5 size-4 shrink-0" />Sailors Mtracker never connects to banks or UPI. Imports only happen from files you choose.</p>
       </CardBody>
     </Card>
   );

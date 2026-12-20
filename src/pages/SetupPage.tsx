@@ -10,7 +10,7 @@ export default function SetupPage() {
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center px-4 py-10">
       <Logo />
       <h1 className="mt-8 text-[30px] leading-tight font-semibold tracking-tight">Know where every rupee goes.</h1>
-      <p className="mt-2 text-[15px] text-fg-muted">Paisa Pilot tracks income, spending, budgets and accounts — and tells you, mid-month, exactly where you stand.</p>
+      <p className="mt-2 text-[15px] text-fg-muted">Sailors Mtracker tracks income, spending, budgets and accounts — and tells you, mid-month, exactly where you stand.</p>
 
       <div className="mt-8 grid gap-3 sm:grid-cols-2">
         <Card className="flex flex-col p-5">

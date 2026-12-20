@@ -8,13 +8,13 @@ export function UpdatePrompt() {
     if (!('serviceWorker' in navigator) || import.meta.env.DEV || import.meta.env.VITE_DEMO_ONLY === '1') return;
     const update = registerSW({
       onNeedRefresh() {
-        toast('A new version of Paisa Pilot is available', {
+        toast('A new version of Sailors Mtracker is available', {
           duration: Infinity,
           action: { label: 'Reload', onClick: () => update(true) },
         });
       },
       onOfflineReady() {
-        toast.success('Paisa Pilot is ready to work offline');
+        toast.success('Sailors Mtracker is ready to work offline');
       },
     });
   }, []);

@@ -92,7 +92,7 @@ export default function OnboardingPage() {
         {step === 0 && (
           <div className="space-y-4">
             <div>
-              <h1 className="text-[20px] font-semibold tracking-tight">Welcome to Paisa Pilot</h1>
+              <h1 className="text-[20px] font-semibold tracking-tight">Welcome to Sailors Mtracker</h1>
               <p className="mt-1 text-[13.5px] text-fg-muted">A couple of quick choices. You can change everything later in Settings.</p>
             </div>
             <Field label="Your name">

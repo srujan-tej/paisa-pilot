@@ -1,12 +1,5 @@
 export function LogoMark({ className = 'h-7 w-7' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="9" className="fill-fg" />
-      <path d="M9 22.5 15.2 9.5c.3-.6 1.2-.6 1.5 0L23 22.5" fill="none" className="stroke-bg" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M11.6 17.4h8.8" className="stroke-bg" strokeWidth="2.4" strokeLinecap="round" />
-      <circle cx="16" cy="24.2" r="1.6" className="fill-positive" />
-    </svg>
-  );
+  return <img src={`${import.meta.env.BASE_URL}icons/logo-mark.png`} alt="" aria-hidden="true" className={`${className} rounded-lg shadow-card ring-1 ring-black/5`} draggable={false} />;
 }
 
 export function Logo({ compact }: { compact?: boolean }) {
